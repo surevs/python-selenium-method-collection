@@ -1,89 +1,139 @@
-WebDriver Method Summary
----
+# WebDriver methods
 
-| Method Name  | Description  | Args  |  Usage |
-|---|---|---|---|
-| name  | Returns the name of the underlying browser for this instance  |   |   |
-| start_client()  |  Called before starting a new session. This method may be overridden to define custom startup behavior |   | driver.start_client()  |
-| stop_client  | Called after executing a quit command. This method may be overridden to define custom shutdown behavior. |   | driver.stop_client()  |
-| start_session | Creates a new session with the desired capabilities. | a. browser_name: The name of the browser to request b. version: Which browser version to request c. platform: Which platform to request the browser on. d.javascript_enabled: Whether the new session should support JavaScript e. browser_profile:A selenium.webdriver.firefox.firefox_profile.FirefoxProfile  object.  Only used if Firefox is requested. | driver.start_session(desired_capabilities, browser_profile=None)  |
-| create_web_element  | Creates a web element with the specified element_id.  |   | create_web_element(element_id)  |
-| execute  |  Sends a command to be executed by a command.CommandExecutor. | a. driver_command: The name of the command to execute as a string. b. params: A dictionary of named parameters to send with the command. | execute(driver_command, params=None)   # Returns command's JSON response loaded into a dictionary object|
-| get  | Loads a web page in the current browser session.  |   | driver.get(url)  |
-| title  | Returns the title of the current page.  |   | driver.title  |
-| find_element_by_id  | Finds an element by id.  | id\_: The id of the element to be found.  | driver.find_element_by_id('foo')  |
-| find_elements_by_id  | Finds all element by id.  | id\_: The element with similar id's to be found.  | driver.find_elements_by_id('foo')  |
-| find_element_by_xpath  | Finds an element by xapth.  | xpath: The xpath locator of the element to find.  | driver.find_element_by_xpath('//div/td[1]')  |
-| find_elements_by_xpath  | Finds all elements by xapth.  | xpath: The xpath locator of the element to find.  | driver.find_elements_by_xpath('//div/td[1]')  |
-| find_element_by_link_text  | Finds an element by link text.  | link_text: The text of the element to be found.  | driver.find_element_by_link_text('Sign In')  |
-| find_elements_by_link_text  | Finds all elements by link text.  | link_text: The text of the element to be found.  | driver.find_elements_by_link_text('Sign In')  |
-| find_element_by_partial_link_text  | Finds an element by a partial match of its link text  | link_text: The text of the element to be found.  | driver.find_element_by_partial_link_text(Sign)  |
-| find_elements_by_partial_link_text  | Finds all elements by a partial match of its link text  | link_text: The text of the element to be found.  | driver.find_elements_by_partial_link_text(Sign)  |
-| find_element_by_name  | finds an element by name.  | name: The name of the element to find  | driver.find_element_by_name('foo')  |
-| find_elements_by_name  | finds all elements by name.  | name: The name of the element to find | driver.find_elements_by_name('foo')  |
-| find_element_by_tag_name  | Finds an element by tag name. | name: The name of the element to find | driver.find_element_by_tag_name(name)  |
-| find_elements_by_tag_name  | Finds all elements by tag name. | name: The name of the element to find | driver.find_elements_by_tag_name(name)  |
-| find_element_by_class_name  |  Finds an element by class name. | name: The class name of the element to find | driver.find_element_by_class_name(name)  |
-| find_elements_by_class_name  |  Finds an element by class name. | name: The class name of the element to find | driver.find_elements_by_class_name(name)  |
-| find_element_by_css_selector  |  Finds an element by css selector. | css_selector: The css selector to use when finding elements. | driver.find_element_by_css_selector(css_selector)  |
-| find_elements_by_css_selector  |  Finds all elements by css selector. | css_selector: The css selector to use when finding elements. | driver.find_elements_by_css_selector('#foo')  |
-| execute_script  |  Synchronously Executes JavaScript in the current window/frame. | script: The JavaScript to execute,args: Any applicable arguments for your JavaScript . | driver.execute_script('document.title') |
-| execute_async_script  |  Asynchronously Executes JavaScript in the current window/frame. | script: The JavaScript to execute,args: Any applicable arguments for your JavaScript . | driver.execute_async_script('document.title') |
-| current_url  |  Displays the HTML title of window |  | driver.current_url |
-| page_source  |  Displays the HTML source of window |  | driver.page_source |
-| close  |  Closes the current window. |  | driver.close() |
-| quit  |  Quits the driver and closes every associated window. |  | driver.quit() |
-| current_window_handle  |   |  | driver.current_window_handle |
-| window_handles  | Returns the handles of all windows within the current session.  |  | driver.window_handles |
-| find_element  | 'Private' method used by the find_element_by_* methods.  |  | find_element(by=By.ID, value=None) |
-| find_elements  | 'Private' method used by the find_elements_by_* methods.  |  | find_element(by=By.ID, value=None) |
+Selenium 4 (checked against 4.54). `driver` is any browser driver, for example
+`driver = webdriver.Chrome()`.
 
----
+<!-- check: selenium.webdriver.common.by.By -->
+## Finding elements
 
-# Target Locators
+Selenium 4.3 removed every `find_element_by_*` helper. Use `find_element` /
+`find_elements` with a `By` locator.
 
-| Method Name  | Description  | Args  |  Usage |
-|---|---|---|---|
-| switch_to_active_element  | Returns the element with focus, or BODY if nothing has focus.  |   | driver.switch_to_active_element()  |
-| switch_to_window  | Switches focus to the specified window  |window_name: The name of the window to switch to.  | driver.switch_to_window(main) |
-| switch_to_frame  | Switches focus to the specified frame, by index or name.  |index_or_name: The name of the window to switch to, or an integer representing the index to switch to.  | driver.switch_to_frame(1) or driver.switch_to_frame('frame_name') |
-| switch_to_default_content  | Switch focus to the default frame.  |  | driver.switch_to_default_content() |
-| switch_to_alert  |  Switches focus to an alert on the page.  |  | driver.switch_to_alert() |
+```python
+from selenium.webdriver.common.by import By
+```
 
----
+| Locator | Finds by | Usage |
+|---|---|---|
+| `ID` | `id` attribute | `driver.find_element(By.ID, "foo")` |
+| `NAME` | `name` attribute | `driver.find_element(By.NAME, "q")` |
+| `CLASS_NAME` | one CSS class | `driver.find_element(By.CLASS_NAME, "btn")` |
+| `TAG_NAME` | tag name | `driver.find_elements(By.TAG_NAME, "a")` |
+| `CSS_SELECTOR` | CSS selector | `driver.find_element(By.CSS_SELECTOR, "#login > button")` |
+| `XPATH` | XPath | `driver.find_element(By.XPATH, "//div/td[1]")` |
+| `LINK_TEXT` | exact link text | `driver.find_element(By.LINK_TEXT, "Sign In")` |
+| `PARTIAL_LINK_TEXT` | part of the link text | `driver.find_element(By.PARTIAL_LINK_TEXT, "Sign")` |
 
+`find_element` raises `NoSuchElementException` when nothing matches;
+`find_elements` returns an empty list.
 
-# Navigation
+<!-- check: selenium.webdriver.support.relative_locator.RelativeBy -->
+### Relative locators
 
-| Method Name  | Description  | Args  |  Usage |
-|---|---|---|---|
-| back  | Goes one step backward in the browser history.  |   | driver.back()  |
-| forward  | Goes one step forward in the browser history.  |   | driver.forward()  |
-| refresh  | Refreshes the current page.  |   | driver.refresh()  |
-| refresh  | Refreshes the current page.  |   | driver.refresh()  |
+```python
+from selenium.webdriver.support.relative_locator import locate_with
+```
 
----
+| Method | Finds the element | Usage |
+|---|---|---|
+| `above` | above another element | `driver.find_element(locate_with(By.TAG_NAME, "input").above(password))` |
+| `below` | below another element | `locate_with(By.TAG_NAME, "input").below(email)` |
+| `to_left_of` | left of another element | `locate_with(By.TAG_NAME, "button").to_left_of(submit)` |
+| `to_right_of` | right of another element | `locate_with(By.TAG_NAME, "button").to_right_of(cancel)` |
+| `near` | within 50 px (or a given distance) | `locate_with(By.TAG_NAME, "label").near(email)` |
 
-# Options
+<!-- check: selenium.webdriver.remote.webdriver.WebDriver -->
+## General
 
-| Method Name  | Description  | Args  |  Usage |
-|---|---|---|---|
-| get_cookies  | Returns a set of dictionaries, corresponding to cookies visible in the current session.  |   | driver.get_cookies() |
-| get_cookie  | Get a single cookie by name. Returns the cookie if found, None if not.  |   | driver.get_cookie('my_cookie') |
-| delete_cookie  | Deletes the cookie by name  |   | driver.delete_cookie('my_cookie') |
-| delete_all_cookies  | Delete all cookies in the scope of the session. |   | driver.delete_all_cookies() |
-| add_cookie  | Adds a cookie to your current session.. | cookie_dict: A dictionary object, with the desired cookie name as the key, and the value being the desired contents.   | driver.add_cookie({'foo': 'bar',}) |
+| Method | Description | Usage |
+|---|---|---|
+| `get` | Loads a page in the current window. | `driver.get("https://example.com")` |
+| `title` | Title of the current page. | `driver.title` |
+| `current_url` | URL of the current page. | `driver.current_url` |
+| `page_source` | HTML source of the current page. | `driver.page_source` |
+| `name` | Name of the browser, e.g. `chrome`. | `driver.name` |
+| `capabilities` | Capabilities of the running session (replaces `desired_capabilities`). | `driver.capabilities["browserVersion"]` |
+| `find_element` | First element matching a locator. | `driver.find_element(By.ID, "foo")` |
+| `find_elements` | All elements matching a locator. | `driver.find_elements(By.CSS_SELECTOR, "li")` |
+| `execute_script` | Runs JavaScript synchronously and returns its result. | `driver.execute_script("return document.title")` |
+| `execute_async_script` | Runs JavaScript that calls the callback passed as its last argument. | `driver.execute_async_script("arguments[0]('done')")` |
+| `print_page` | Prints the page to PDF, returned as base64. | `driver.print_page()` |
+| `close` | Closes the current window. | `driver.close()` |
+| `quit` | Ends the session and closes every window. | `driver.quit()` |
 
----
+## Windows and tabs
 
-# Timeouts
-| Method Name  | Description  | Args  |  Usage |
-|---|---|---|---|
-| implicitly_wait  | Sets a sticky timeout to implicitly wait for an element to be found,or a command to complete. This method only needs to be called one time per session. | time_to_wait: Amount of time to wait  | driver.implicitly_wait(30) |
-| implicitly_wait  | Sets a sticky timeout to implicitly wait for an element to be found,or a command to complete. This method only needs to be called one time per session. | time_to_wait: Amount of time to wait  | driver.implicitly_wait(30) |
-| set_script_timeout  | Set the amount of time that the script should wait before throwing an error | time_to_wait: Amount of time to wait  | driver.set_script_timeout(30) |
-| desired_capabilities  | returns the drivers current desired capabilities being used |   | driver.desired_capabilities |
-| get_screenshot_as_file  | Gets the screenshot of the current window. Returns False if there is any IOError, else returns True. Use full paths in your filename | filename: The full path you wish to save your screenshot to.  | driver.get_screenshot_as_file('/Screenshots/foo.png') |
-| get_screenshot_as_base64  | Gets the screenshot of the current window as a base64 encoded string which is useful in embedded images in HTML. |   | driver.get_screenshot_as_base64() |
+| Method | Description | Usage |
+|---|---|---|
+| `current_window_handle` | Handle of the current window. | `driver.current_window_handle` |
+| `window_handles` | Handles of all open windows. | `driver.window_handles` |
+| `maximize_window` | Maximises the window. | `driver.maximize_window()` |
+| `minimize_window` | Minimises the window. | `driver.minimize_window()` |
+| `fullscreen_window` | Makes the window full screen. | `driver.fullscreen_window()` |
+| `get_window_rect` | Position and size as a dict. | `driver.get_window_rect()` |
+| `set_window_rect` | Sets position and/or size. | `driver.set_window_rect(x=0, y=0, width=1280, height=800)` |
+| `get_window_size` | Width and height. | `driver.get_window_size()` |
+| `set_window_size` | Sets width and height. | `driver.set_window_size(1280, 800)` |
 
----
+<!-- check: selenium.webdriver.remote.switch_to.SwitchTo -->
+## Switching context
+
+The Selenium 3 `switch_to_*` methods are gone; use `driver.switch_to`.
+
+| Method | Description | Usage |
+|---|---|---|
+| `window` | Switches to a window by handle or name. | `driver.switch_to.window(handle)` |
+| `new_window` | Opens a new `"tab"` or `"window"` and switches to it. | `driver.switch_to.new_window("tab")` |
+| `frame` | Switches to a frame by index, name or element. | `driver.switch_to.frame("frame_name")` |
+| `parent_frame` | Switches to the parent frame. | `driver.switch_to.parent_frame()` |
+| `default_content` | Switches back to the top-level document. | `driver.switch_to.default_content()` |
+| `active_element` | Element that has focus. | `driver.switch_to.active_element` |
+| `alert` | The open alert, see [alerts](alert-methods.md). | `driver.switch_to.alert` |
+
+<!-- check: selenium.webdriver.remote.webdriver.WebDriver -->
+## Navigation
+
+| Method | Description | Usage |
+|---|---|---|
+| `back` | One step back in history. | `driver.back()` |
+| `forward` | One step forward in history. | `driver.forward()` |
+| `refresh` | Reloads the page. | `driver.refresh()` |
+
+## Cookies
+
+| Method | Description | Usage |
+|---|---|---|
+| `get_cookies` | All cookies visible to the page, as dicts. | `driver.get_cookies()` |
+| `get_cookie` | One cookie by name, or `None`. | `driver.get_cookie("my_cookie")` |
+| `add_cookie` | Adds a cookie; `name` and `value` are required. | `driver.add_cookie({"name": "foo", "value": "bar"})` |
+| `delete_cookie` | Deletes a cookie by name. | `driver.delete_cookie("my_cookie")` |
+| `delete_all_cookies` | Deletes every cookie in scope. | `driver.delete_all_cookies()` |
+
+## Timeouts
+
+| Method | Description | Usage |
+|---|---|---|
+| `implicitly_wait` | Sticky wait for elements to appear on every find. Prefer [explicit waits](waits.md). | `driver.implicitly_wait(5)` |
+| `set_page_load_timeout` | Maximum time for a page load. | `driver.set_page_load_timeout(30)` |
+| `set_script_timeout` | Maximum time for `execute_async_script`. | `driver.set_script_timeout(30)` |
+| `timeouts` | Read or set all three at once. | `driver.timeouts.page_load` |
+
+## Screenshots
+
+| Method | Description | Usage |
+|---|---|---|
+| `save_screenshot` | Saves a PNG of the window; returns `False` on I/O errors. | `driver.save_screenshot("/tmp/page.png")` |
+| `get_screenshot_as_file` | Same as `save_screenshot`. | `driver.get_screenshot_as_file("/tmp/page.png")` |
+| `get_screenshot_as_png` | PNG bytes. | `driver.get_screenshot_as_png()` |
+| `get_screenshot_as_base64` | Base64 string, handy for HTML reports. | `driver.get_screenshot_as_base64()` |
+
+## Removed in Selenium 4
+
+| Selenium 3 | Selenium 4 |
+|---|---|
+| `driver.find_element_by_id("foo")` and the other `find_element(s)_by_*` | `driver.find_element(By.ID, "foo")` |
+| `driver.switch_to_window(h)`, `switch_to_frame`, `switch_to_alert`, `switch_to_default_content`, `switch_to_active_element` | `driver.switch_to.window(h)`, `.frame()`, `.alert`, `.default_content()`, `.active_element` |
+| `driver.desired_capabilities` | `driver.capabilities` |
+| `webdriver.Chrome(executable_path=...)` | `webdriver.Chrome(service=Service(path))`, or nothing: Selenium Manager finds the driver |
+| `webdriver.Chrome(desired_capabilities=..., chrome_options=...)` | `webdriver.Chrome(options=webdriver.ChromeOptions())` |
+| PhantomJS | Any browser in headless mode, e.g. `options.add_argument("--headless=new")` |
