@@ -1,15 +1,19 @@
-# module: selenium.webdriver.common.alert
-# class Alert(driver)
+# Alerts
 
-alert = self.driver.switch_to_alert()
+Module `selenium.webdriver.common.alert`, class `Alert`.
 
----
+```python
+alert = driver.switch_to.alert
+# or wait for it:
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import WebDriverWait
+alert = WebDriverWait(driver, 5).until(EC.alert_is_present())
+```
 
-| Method Name  | Description  | Args  |  Usage |
-|---|---|---|---|
-| text  | Gets the text of the Alert  |   | alert.text |
-| dismiss  | Dismisses the alert available  |   |  alert.dismiss() |
-| accept  | Accepts the alert available  |   |  alert.accept() |
-| send_keys  | Send Keys to the Alert  | *keysToSend:* Any character.  |  alert.send_keys() |
-
----
+<!-- check: selenium.webdriver.common.alert.Alert -->
+| Method | Description | Usage |
+|---|---|---|
+| `text` | Text of the alert. | `alert.text` |
+| `accept` | Clicks OK. | `alert.accept()` |
+| `dismiss` | Clicks Cancel. | `alert.dismiss()` |
+| `send_keys` | Types into a `prompt()` dialog. | `alert.send_keys("hello")` |
